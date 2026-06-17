@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  @apply bg-ink text-slate-200 antialiased;
+  background-image: radial-gradient(1200px 600px at 80% -10%, rgba(45, 212, 191, 0.08), transparent 60%);
+  min-height: 100vh;
+}
+
+/* Thin, unobtrusive scrollbars for the dense feed panel. */
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 rounded-full;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-slate-800 bg-ink-panel/80 shadow-lg shadow-black/20 backdrop-blur;
+  }
+  .panel-header {
+    @apply flex items-start justify-between gap-3 border-b border-slate-800 px-4 py-3;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/60 px-2 py-1 text-xs font-medium text-slate-300;
+  }
+  .chip-active {
+    @apply border-accent/60 bg-accent/15 text-accent;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-wide text-slate-500;
+  }
+}
+
+/* PDF export via the browser's print dialog (nice-to-have). Keep colors,
+   drop the sticky positioning so the filter context prints inline, and avoid
+   splitting panels across pages where possible. */
+@media print {
+  body {
+    background: #0b1220 !important;
+  }
+  .sticky {
+    position: static !important;
+  }
+  .panel {
+    break-inside: avoid;
+  }
+  .scroll-thin {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
